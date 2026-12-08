@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chemie Selbsttest</title>
+<meta name="claude:search" content="Selbsttest für eine Chemie-Kurzarbeit der 10. Klasse mit rund 50 gemischten Aufgaben zu Säuren und Carbonaten, organischen Stoffklassen, Additionsreaktion, radikalischer Substitution und Halogenalkanen. Man beantwortet Auswahl-, Lückentext-, Zuordnungs- und Reihenfolge-Aufgaben und bekommt danach pro Thema eine Ampel-Auswertung mit einer Liste, was man noch lernen muss. Wirkt wie ein farbiger Prüfungsbogen mit Strukturformeln.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, ermutigend: letzter Check am Abend vor dem Test
+   IDEA ein Prüfungsbogen mit Korrekturrand: jede Aufgabe wird sofort mit Häkchen oder Rotstift bewertet, am Ende ein Notenblatt mit Ampel pro Thema
+   PICTURE die große Aufgabenkarte; in der Auswertung Reagenzgläser, die sich pro Thema füllen
+   COLOUR weißer Grund, dunkle Tinte, fünf Themenfarben wie in den Lernkarten, Bromwasser-Braun als Akzent
+   TYPE Rubik + Atkinson Hyperlegible
+   LAYOUT Titel oben, darunter Start-Auswahl bzw. die Karte groß; Handy einspaltig */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#14171c,#eef0f3);--mute:light-dark(#5a6270,#a3abb8);--line:light-dark(#dde1e7,#2c3139);--soft:light-dark(#f3f5f8,#1b1f25);--br:light-dark(#b4530a,#f39a4a);--ok:light-dark(#1f7a3a,#5fd38a);--bad:light-dark(#b42318,#ff8a80);--mid:light-dark(#a86a00,#f5c04a);--A:light-dark(#3d8b2f,#7dcf6b);--B:light-dark(#2563c9,#7aa9ff);--C:light-dark(#b4530a,#f39a4a);--D:light-dark(#7a3fc4,#b99bff);--E:light-dark(#0f7c80,#4fd1d6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-block:20px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(30px,5vw,46px)/1.05 Rubik,sans-serif;letter-spacing:-.02em;margin:6px 0 6px;text-wrap:balance}
+h2{font:700 22px/1.2 Rubik,sans-serif;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 18px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:18px}
+.mode{text-align:left;border:2px solid var(--ink);border-radius:16px;background:none;color:var(--ink);padding:16px 18px;cursor:pointer;font:inherit}
+.mode b{display:block;font:700 20px Rubik,sans-serif}
+.mode span{color:var(--mute);font-size:15px}
+.mode.main{background:var(--br);border-color:var(--br);color:#fff}.mode.main span{color:#fff;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chip{border:2px solid var(--c);background:none;color:var(--ink);border-radius:999px;padding:8px 14px;font:500 15px Rubik,sans-serif;cursor:pointer;min-height:44px}
+.chip:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
+.last{border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--mute);font-size:15px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:15px;color:var(--mute)}
+.bar{flex:1 1 160px;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--br);transition:width .3s}
+.card{border:2px solid var(--c);border-radius:18px;padding:20px 22px 22px;position:relative;background:var(--bg)}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:10px;background:var(--c);border-radius:16px 16px 0 0}
+.tag{font:700 14px Rubik,sans-serif;color:var(--c);margin-top:4px}
+.q{font:700 clamp(20px,3.2vw,26px)/1.3 Rubik,sans-serif;margin:8px 0 6px}
+.how{color:var(--mute);font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:700 14px Rubik,sans-serif}
+.opt.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.opt.sel .k{background:var(--c);border-color:var(--c);color:#fff}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt:disabled{cursor:default}
+.molopts{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.molopts .opt{justify-content:center}
+.eqline{font:700 19px/2.4 Rubik,sans-serif}
+.eqline input,.fill input{font:700 18px Rubik,sans-serif;border:2px solid var(--line);border-bottom-color:var(--c);border-radius:8px;padding:4px 8px;background:var(--bg);color:var(--ink);min-height:44px}
+.eqline input.n{width:3.2em;text-align:center}.eqline input.w{width:7.5em}
+.fill input{width:100%;max-width:360px}
+input.good{border-color:var(--ok)!important}input.wrong{border-color:var(--bad)!important}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pair select{font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;width:100%;border:2px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--bg);color:var(--ink)}
+.pair b{font-family:Rubik,sans-serif}
+.pair .fix{grid-column:1/-1;font-size:14px;color:var(--ok)}
+@media(max-width:520px){.pair{grid-template-columns:1fr}}
+.ord{display:grid;gap:8px;margin-top:8px}
+.ord .opt .k{background:var(--c);border-color:var(--c);color:#fff}
+.sol{margin-top:16px;border-radius:12px;padding:12px 16px;font-size:16px}
+.sol.ok{background:color-mix(in srgb,var(--ok) 11%,var(--bg));border-left:5px solid var(--ok)}
+.sol.no{background:color-mix(in srgb,var(--bad) 9%,var(--bg));border-left:5px solid var(--bad)}
+.sol.sf{background:var(--soft);border-left:5px solid var(--c)}
+.sol p{margin:0 0 6px}.sol p:last-child{margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:700 16px Rubik,sans-serif;border-radius:12px;padding:12px 18px;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;min-height:48px;flex:1 1 150px}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--br);border-color:var(--br);color:#fff}
+.btn.yes{border-color:var(--ok);color:var(--ok);background:none}
+.btn.no{border-color:var(--bad);color:var(--bad);background:none}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+.grade{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:6px 0 20px}
+.big{font:800 clamp(44px,9vw,72px)/1 Rubik,sans-serif}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 22px;align-items:end}
+.tube{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;line-height:1.25}
+.tube svg{width:100%;max-width:64px;height:auto}
+.tube b{font:700 16px Rubik,sans-serif}
+.topic{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.topic h3{font:700 18px/1.25 Rubik,sans-serif;margin:0 0 4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.amp{font:700 14px Rubik,sans-serif;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.amp.g{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.amp.y{background:color-mix(in srgb,var(--mid) 20%,transparent);color:var(--mid)}
+.amp.r{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.topic ul{margin:8px 0 0;padding-left:20px}.topic li{margin-bottom:8px}
+.topic li b{display:block}
+.topic .ok{color:var(--mute);font-size:15px;margin:4px 0 0}
+a{color:var(--br)}
+.eq{font-weight:700;white-space:nowrap}
+.molf{margin:4px 0;display:inline-flex;flex-direction:column;align-items:center;max-width:100%}
+.mol{max-width:100%;height:auto;color:var(--ink)}
+.mol line{stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mol text{font:600 19px "Atkinson Hyperlegible",sans-serif;fill:currentColor;text-anchor:middle;dominant-baseline:central}
+.mol .fg{stroke:var(--c,var(--br));fill:var(--c,var(--br))}
+.mol text.fg{stroke:none;font-weight:700}
+.molf figcaption{font-size:14px;color:var(--mute);text-align:center}
+.molgrid{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:end}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Chemie Selbsttest</h1>
+  <p class="sub">Kurzarbeit Chemie 10: Säuren und Carbonate, Stoffklassen, Addition, radikalische Substitution, Halogenalkane. Am Ende siehst du pro Thema, was sitzt und was du noch lernen musst.</p>
+  <main id="app"></main>
+</div>
+<script>
+{
+const T={A:{n:"Säuren, Metalle, Carbonate",s:"Säuren",c:"var(--A)"},B:{n:"Stoffklassen",s:"Stoff­klassen",c:"var(--B)"},C:{n:"Additionsreaktion",s:"Addition",c:"var(--C)"},D:{n:"Radikalische Substitution",s:"Substi­tution",c:"var(--D)"},E:{n:"Halogenalkane",s:"Halogen­alkane",c:"var(--E)"}};
+const LK="https://claude.ai/artifact/6M5VgR9oBGYL2chbqPe8Tc";
+const MOLS={
+ethan:{a:[["C",0,0],["C",1,0],["H",-1,0],["H",0,-1],["H",0,1],["H",1,-1],["H",1,1],["H",2,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]],hl:[]},
+ethen:{a:[["C",0,0],["C",1,0],["H",-.7,-.8],["H",-.7,.8],["H",1.7,-.8],["H",1.7,.8]],b:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]],hl:[0,1]},
+ethin:{a:[["H",-1,0],["C",0,0],["C",1,0],["H",2,0]],b:[[0,1,1],[1,2,3],[2,3,1]],hl:[1,2]},
+ethanol:{a:[["C",0,0],["C",1,0],["O",2,0],["H",3,0],["H",-1,0],["H",0,-1],["H",0,1],["H",1,-1],["H",1,1]],b:[[0,1,1],[1,2,1],[2,3,1],[0,4,1],[0,5,1],[0,6,1],[1,7,1],[1,8,1]],lp:[[2,"tb"]],hl:[2,3]},
+ethanal:{a:[["C",0,0],["C",1,0],["O",1,-1],["H",2,0],["H",-1,0],["H",0,-1],["H",0,1]],b:[[0,1,1],[1,2,2],[1,3,1],[0,4,1],[0,5,1],[0,6,1]],lp:[[2,"lr"]],hl:[1,2,3]},
+propanon:{a:[["C",0,0],["C",1,0],["C",2,0],["O",1,-1],["H",-1,0],["H",0,-1],["H",0,1],["H",3,0],["H",2,-1],["H",2,1]],b:[[0,1,1],[1,2,1],[1,3,2],[0,4,1],[0,5,1],[0,6,1],[2,7,1],[2,8,1],[2,9,1]],lp:[[3,"lr"]],hl:[1,3]},
+ethansaeure:{a:[["C",0,0],["C",1,0],["O",1,-1],["O",2,0],["H",3,0],["H",-1,0],["H",0,-1],["H",0,1]],b:[[0,1,1],[1,2,2],[1,3,1],[3,4,1],[0,5,1],[0,6,1],[0,7,1]],lp:[[2,"lr"],[3,"tb"]],hl:[1,2,3,4]},
+dibromethan:{a:[["C",0,0],["C",1,0],["H",-1,0],["H",0,-1],["Br",0,1],["H",1,-1],["Br",1,1],["H",2,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]],lp:[[4,"lrb"],[6,"lrb"]],hl:[4,6]},
+chlorethan:{a:[["C",0,0],["C",1,0],["H",-1,0],["H",0,-1],["H",0,1],["H",1,-1],["H",1,1],["Cl",2,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]],lp:[[7,"trb"]],hl:[7]},
+chlormethan:{a:[["C",0,0],["Cl",-1,0],["H",0,-1],["H",0,1],["H",1,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],lp:[[1,"ltb"]],hl:[1]},
+dichlormethan:{a:[["C",0,0],["H",-1,0],["Cl",0,-1],["Cl",0,1],["H",1,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],lp:[[2,"ltr"],[3,"lrb"]],hl:[2,3]},
+trichlormethan:{a:[["C",0,0],["Cl",-1,0],["Cl",0,-1],["H",0,1],["Cl",1,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],lp:[[1,"ltb"],[2,"ltr"],[4,"rtb"]],hl:[1,2,4]},
+tetrachlormethan:{a:[["C",0,0],["Cl",-1,0],["Cl",0,-1],["Cl",0,1],["Cl",1,0]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],lp:[[1,"ltb"],[2,"ltr"],[3,"lrb"],[4,"rtb"]],hl:[1,2,3,4]},
+brom:{a:[["Br",0,0],["Br",1.15,0]],b:[[0,1,1]],lp:[[0,"ltb"],[1,"rtb"]],hl:[]}
+};
+function mol(k,cap){const m=MOLS[k],G=40,P=.62;const xs=m.a.map(a=>a[1]),ys=m.a.map(a=>a[2]);
+  const x0=Math.min(...xs)-P,y0=Math.min(...ys)-P,w=(Math.max(...xs)-x0+P)*G,h=(Math.max(...ys)-y0+P)*G;
+  const X=x=>((x-x0)*G).toFixed(1),Y=y=>((y-y0)*G).toFixed(1),hl=new Set(m.hl),rad=s=>s.length>1?.4:.27;
+  let o="";
+  m.b.forEach(([i,j,n])=>{const A=m.a[i],B=m.a[j];let dx=B[1]-A[1],dy=B[2]-A[2];const L=Math.hypot(dx,dy);dx/=L;dy/=L;
+    const ra=rad(A[0]),rb=rad(B[0]),px=-dy,py=dx,off=n===1?[0]:n===2?[-.065,.065]:[-.1,0,.1];const c=hl.has(i)&&hl.has(j)?' class="fg"':'';
+    off.forEach(f=>{o+=`<line${c} x1="${X(A[1]+dx*ra+px*f)}" y1="${Y(A[2]+dy*ra+py*f)}" x2="${X(B[1]-dx*rb+px*f)}" y2="${Y(B[2]-dy*rb+py*f)}"/>`})});
+  (m.lp||[]).forEach(([i,sides])=>{const A=m.a[i],r=rad(A[0])+.04,l=.17,c=hl.has(i)?' class="fg"':'';
+    [...sides].forEach(s=>{const v={t:[0,-1],b:[0,1],l:[-1,0],r:[1,0]}[s];const cx=A[1]+v[0]*(s==="t"||s==="b"?.38:r),cy=A[2]+v[1]*(s==="t"||s==="b"?.38:r);
+      o+=s==="t"||s==="b"?`<line${c} x1="${X(cx-l)}" y1="${Y(cy)}" x2="${X(cx+l)}" y2="${Y(cy)}"/>`:`<line${c} x1="${X(cx)}" y1="${Y(cy-l)}" x2="${X(cx)}" y2="${Y(cy+l)}"/>`})});
+  m.a.forEach(([s,x,y],i)=>{o+=`<text${hl.has(i)?' class="fg"':''} x="${X(x)}" y="${Y(y)}">${s}</text>`});
+  return `<figure class="molf"><svg class="mol" viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" width="${w.toFixed(0)}" role="img" aria-label="Strukturformel ${cap||k}">${o}</svg>${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`}
+const MG=(...xs)=>`<div class="molgrid">${xs.join("")}</div>`;
+
+/* Aufgaben. t: Thema, k: Lernpunkt (für die Auswertung), q: Frage, e: Erklärung/Lösung
+   typ mc: a richtige Antwort, w falsche | multi: r richtige, w falsche | gaps: s Text mit [] als Lücke, g Liste akzeptierter Antworten je Lücke
+   match: p [[links, rechts]] (rechts darf sich wiederholen) | order: items in richtiger Reihenfolge | self: Antwort auf Papier, dann selbst prüfen */
+const Q=[
+// A
+{t:"A",y:"mc",k:"Unedle und edle Metalle",q:"Ein Zinkstück wird in Salzsäure gegeben. Welches Gas entsteht?",a:"Wasserstoff",w:["Kohlenstoffdioxid","Sauerstoff","Chlor"],e:"Saure Lösung + unedles Metall → Salz + Wasserstoff. Zn + 2 HCl → ZnCl₂ + H₂"},
+{t:"A",y:"multi",k:"Unedle und edle Metalle",q:"Bei welchen Stoffen siehst du Gasbläschen, wenn du Salzsäure zugibst?",r:["Magnesium","Zink","Marmor","Eierschale"],w:["Kupfer","Gold"],e:"Unedle Metalle (Mg, Zn, Al) bilden Wasserstoff, Carbonate (Marmor, Eierschale = CaCO₃) bilden Kohlenstoffdioxid. Edle Metalle wie Kupfer und Gold reagieren nicht."},
+{t:"A",y:"gaps",k:"Formelgleichungen ausgleichen",q:"Gleiche die Gleichung aus: Aluminium + Salzsäure.",s:"[] Al + [] HCl → [] AlCl₃ + [] H₂",g:[["2"],["6"],["2"],["3"]],e:"2 Al + 6 HCl → 2 AlCl₃ + 3 H₂. Aluminium bildet Al³⁺, braucht also 3 Cl⁻. Kontrolle: links und rechts je 2 Al, 6 H, 6 Cl."},
+{t:"A",y:"gaps",k:"Formelgleichungen ausgleichen",q:"Ergänze: Magnesium + Salzsäure.",s:"Mg + [] HCl → [] + H₂",g:[["2"],["MgCl2"]],e:"Mg + 2 HCl → MgCl₂ + H₂. Magnesium bildet Mg²⁺, das Salz heißt Magnesiumchlorid MgCl₂."},
+{t:"A",y:"gaps",k:"Säure + Carbonat",q:"Ergänze: Calciumcarbonat + Salzsäure.",s:"CaCO₃ + [] HCl → CaCl₂ + [] + []",g:[["2"],["CO2","H2O"],["H2O","CO2"]],e:"CaCO₃ + 2 HCl → CaCl₂ + CO₂ + H₂O. Säure + Carbonat → Salz + Kohlenstoffdioxid + Wasser."},
+{t:"A",y:"match",k:"Nachweisreaktionen",q:"Ordne jedem Gas den richtigen Nachweis zu.",p:[["Wasserstoff","Knallgasprobe: Pfeifen oder Ploppen"],["Kohlenstoffdioxid","Kalkwasser wird trüb"],["Sauerstoff","Glimmspan flammt auf"]],e:"H₂: Knallgasprobe. CO₂: Kalkwasserprobe. O₂: Glimmspanprobe."},
+{t:"A",y:"mc",k:"Nachweisreaktionen",q:"Du leitest das Gas aus Eierschale + Salzsäure in Kalkwasser. Was beobachtest du?",a:"Das Kalkwasser wird trüb.",w:["Es pfeift an der Flamme.","Das Kalkwasser wird rot.","Nichts, das Gas ist Wasserstoff."],e:"Eierschale ist Calciumcarbonat. Mit Säure entsteht CO₂, das Kalkwasser trübt."},
+{t:"A",y:"mc",k:"Versuchsplanung",q:"Wozu stellt man beim Versuch ein Reagenzglas nur mit Salzsäure dazu?",a:"Als Kontrolle (Blindprobe) zum Vergleich",w:["Damit mehr Gas entsteht","Um die Säure zu verdünnen","Als Nachweis für Wasserstoff"],e:"Der Kontrollversuch zeigt, dass die Beobachtung wirklich vom zugegebenen Stoff kommt."},
+{t:"A",y:"mc",k:"Ozeanversauerung",q:"Der pH-Wert der Meere ist von 8,2 auf 8,1 gesunken. Was bedeutet das?",a:"Das Meer wird saurer, weil es CO₂ aufnimmt und Kohlensäure bildet.",w:["Das Meer wird alkalischer.","Das Meer enthält weniger Kohlenstoffdioxid.","Das Meer wird salziger."],e:"CO₂ + H₂O → H₂CO₃. Ein kleinerer pH-Wert heißt: saurer."},
+{t:"A",y:"mc",k:"Ozeanversauerung",q:"Was entsteht, wenn Kohlensäure mit dem Kalk von Muschelschalen reagiert?",a:"wasserlösliches Calciumhydrogencarbonat Ca(HCO₃)₂",w:["festes Calciumcarbonat CaCO₃","Calciumchlorid CaCl₂","Wasserstoff"],e:"CaCO₃ + H₂CO₃ → Ca(HCO₃)₂. Das Produkt löst sich, Kalkskelette von Muscheln und Korallen werden angegriffen."},
+{t:"A",y:"self",k:"Säure + Carbonat",q:"Erkläre in zwei Sätzen, warum Marmorstatuen bei saurem Regen verwittern.",e:"<p>Marmor besteht aus <b>Calciumcarbonat CaCO₃</b>.</p><p>Saure Lösung + Carbonat → <b>Salz + Kohlenstoffdioxid + Wasser</b>. Der Marmor wird also chemisch umgesetzt und abgetragen.</p>"},
+// B
+{t:"B",y:"match",k:"Stoffklassen am Namen erkennen",q:"Zu welcher Stoffklasse gehört der Stoff?",p:[["Butanol","Alkanol"],["Propanal","Alkanal"],["Butanon","Alkanon"],["Pentin","Alkin"],["Methansäure","Alkansäure"],["Hexen","Alken"]],e:"Die Endung verrät die Stoffklasse: -an Alkan, -en Alken, -in Alkin, -ol Alkanol, -al Alkanal, -on Alkanon, -säure Alkansäure."},
+{t:"B",y:"gaps",k:"Summenformeln aus der allgemeinen Formel",q:"Gib die Summenformeln an.",s:"Propan: [] &nbsp; Buten: [] &nbsp; Hexan: []",g:[["C3H8"],["C4H8"],["C6H14"]],e:"Alkane CₙH₂ₙ₊₂: Propan C₃H₈, Hexan C₆H₁₄. Alkene CₙH₂ₙ: Buten C₄H₈."},
+{t:"B",y:"gaps",k:"Summenformeln aus der allgemeinen Formel",q:"Ethin hat eine Dreifachbindung. Wie lautet seine Summenformel, und wie die von Ethanol?",s:"Ethin: [] &nbsp; Ethanol: []",g:[["C2H2"],["C2H5OH","C2H6O"]],e:"Alkine CₙH₂ₙ₋₂ → Ethin C₂H₂. Alkanole CₙH₂ₙ₊₁OH → Ethanol C₂H₅OH."},
+{t:"B",y:"mc",k:"Strukturformeln und funktionelle Gruppen",q:"Zu welcher Stoffklasse gehört dieses Molekül?",img:"ethansaeure",a:"Alkansäure (Carboxy-Gruppe –COOH)",w:["Alkanal (Aldehyd-Gruppe –CHO)","Alkanol (Hydroxy-Gruppe –OH)","Alkanon (Keto-Gruppe)"],e:"C=O und –OH am selben C-Atom am Kettenende = Carboxy-Gruppe. Das ist Ethansäure (Essigsäure)."},
+{t:"B",y:"mc",k:"Strukturformeln und funktionelle Gruppen",q:"Welche Strukturformel zeigt Propanon?",mols:["propanon","ethanal","ethansaeure","ethanol"],e:"Propanon hat die Keto-Gruppe C=O in der Mitte der Kette, zwischen zwei C-Atomen."},
+{t:"B",y:"mc",k:"Strukturformeln und funktionelle Gruppen",q:"Welche Strukturformel zeigt Ethanal?",mols:["ethanal","propanon","ethanol","ethen"],e:"Ethanal hat die Aldehyd-Gruppe –CHO am Kettenende: C=O und ein H am selben C-Atom."},
+{t:"B",y:"multi",k:"Hydrophil und lipophil",q:"Welche Molekülteile sind hydrophil (wasserliebend)?",r:["Hydroxy-Gruppe –OH","Carboxy-Gruppe –COOH","Aldehyd-Gruppe –CHO"],w:["Methylgruppe –CH₃","langer Alkylrest","C–C-Einfachbindung"],e:"Polare Gruppen mit O-Atomen sind hydrophil. Der Kohlenwasserstoffrest (Alkylrest) ist unpolar und lipophil."},
+{t:"B",y:"mc",k:"Hydrophil und lipophil",q:"Welcher Alkohol löst sich am besten in Wasser?",a:"Methanol",w:["Butanol","Hexanol","Decanol"],e:"Alle haben eine hydrophile OH-Gruppe. Je länger der lipophile Alkylrest, desto schlechter die Wasserlöslichkeit. Methanol hat den kürzesten Rest."},
+{t:"B",y:"mc",k:"Isomere",q:"Butan und 2-Methylpropan haben beide die Formel C₄H₁₀. Wie nennt man solche Stoffe?",a:"Isomere",w:["Homologe Reihe","Radikale","Alkene"],e:"Isomere: gleiche Summenformel, aber unterschiedliche Strukturformel und deshalb andere Eigenschaften (z. B. Siedetemperatur)."},
+{t:"B",y:"self",k:"Strukturformeln und funktionelle Gruppen",q:"Zeichne auf Papier die Valenzstrichformeln von Ethanol und Ethansäure. Vergiss die freien Elektronenpaare am O nicht.",e:MG(mol("ethanol","Ethanol"),mol("ethansaeure","Ethansäure"))+"<p>C hat 4 Bindungen, H 1, O 2 Bindungen und 2 freie Elektronenpaare.</p>"},
+// C
+{t:"C",y:"mc",k:"Bromwasserprobe",q:"Im Dunkeln gibst du Bromwasser zu Ethan und zu Ethen. Was passiert?",a:"Nur bei Ethen wird das Bromwasser schnell entfärbt.",w:["Nur bei Ethan wird es entfärbt.","Beide entfärben es sofort.","Keines entfärbt es."],e:"Die Bromwasserprobe weist Mehrfachbindungen nach (Addition). Ethan hat nur Einfachbindungen und reagiert im Dunkeln nicht."},
+{t:"C",y:"order",k:"Mechanismus der Addition",q:"Bringe die Schritte der Addition von Brom an Ethen in die richtige Reihenfolge.",items:["Das Brommolekül wird von der Doppelbindung polarisiert (δ+ / δ−).","Die Br–Br-Bindung bricht: Bromonium-Ion und Bromid-Ion entstehen.","Das Bromid-Ion greift das Bromonium-Ion von der anderen Seite an.","1,2-Dibromethan ist entstanden."],e:"Polarisierung → Bromonium-Ion + Bromid-Ion → Angriff des Br⁻ → 1,2-Dibromethan."},
+{t:"C",y:"mc",k:"Mechanismus der Addition",q:"Welche Teilladung bekommt das Bromatom, das der Doppelbindung näher ist?",a:"δ+ (positiv teilgeladen)",w:["δ− (negativ teilgeladen)","keine, es bleibt neutral","es wird zum Radikal Br•"],e:"Die Elektronen der Doppelbindung stoßen die Elektronen im Br₂ weg. Das nahe Br wird δ+, das ferne δ−."},
+{t:"C",y:"match",k:"Additionsprodukte",q:"Ethen reagiert mit … Was entsteht?",p:[["Brom Br₂","1,2-Dibromethan"],["Wasserstoff H₂","Ethan"],["Chlorwasserstoff HCl","Chlorethan"],["Wasser H₂O","Ethanol"]],e:"+ Halogen → Dihalogenalkan, + H₂ → Alkan, + HCl → Monohalogenalkan, + H₂O → Alkanol."},
+{t:"C",y:"gaps",k:"Additionsprodukte",q:"Ergänze die Summenformeln.",s:"C₃H₆ + H₂ → [] &nbsp;&nbsp; C₂H₄ + HBr → []",g:[["C3H8"],["C2H5Br"]],e:"Propen + Wasserstoff → Propan C₃H₈. Ethen + Bromwasserstoff → Bromethan C₂H₅Br."},
+{t:"C",y:"multi",k:"Addition: Merkmale",q:"Welche Aussagen über die Additionsreaktion stimmen?",r:["Eine Mehrfachbindung wird aufgespalten.","Aus zwei Edukten entsteht ein Produkt.","Sie läuft auch ohne Licht ab."],w:["Es entsteht immer Bromwasserstoff.","Sie läuft typischerweise mit Alkanen ab."],e:"Addition = Anlagerung an eine Mehrfachbindung (Alkene, Alkine), kein Licht nötig, ein Produkt."},
+{t:"C",y:"mc",k:"Additionsprodukte",q:"Welches Produkt entsteht bei Propen + Brom?",a:"1,2-Dibrompropan",w:["2-Brompropan","Brompropan + Bromwasserstoff","1,3-Dibrompropan"],e:"C₃H₆ + Br₂ → C₃H₆Br₂. Die beiden Br sitzen an den C-Atomen der ehemaligen Doppelbindung."},
+{t:"C",y:"self",k:"Mechanismus der Addition",q:"Formuliere auf Papier den Mechanismus Ethen + Brom in drei Schritten mit Namen der Zwischenstufen.",e:"<p><b>1. Polarisierung:</b> Br₂ nähert sich der Doppelbindung, Brδ+–Brδ−.</p><p><b>2. Bromonium-Ion:</b> Die Doppelbindung greift Brδ+ an, die Br–Br-Bindung bricht. Es entstehen das Bromonium-Ion (positiv) und ein Bromid-Ion Br⁻.</p><p><b>3. Addition des Bromid-Ions</b> von der anderen Seite → 1,2-Dibromethan.</p>"+mol("dibromethan","1,2-Dibromethan")},
+// D
+{t:"D",y:"order",k:"Ablauf der radikalischen Substitution",q:"Methan reagiert im Licht mit Chlor. Bringe die Schritte in die richtige Reihenfolge.",items:["Licht spaltet Cl₂ in zwei Chlorradikale.","Cl• + CH₄ → CH₃• + HCl","CH₃• + Cl₂ → CH₃Cl + Cl•","Zwei Radikale treffen sich, z. B. Cl• + Cl• → Cl₂."],e:"Startreaktion → Kettenreaktion (2 Schritte) → Abbruchreaktion."},
+{t:"D",y:"gaps",k:"Gleichungen der Substitution",q:"Ergänze die Gesamtgleichung Methan + Chlor (Summenformeln).",s:"CH₄ + Cl₂ → [] + []",g:[["CH3Cl","HCl"],["HCl","CH3Cl"]],e:"CH₄ + Cl₂ → CH₃Cl + HCl: Chlormethan + Chlorwasserstoff. Bei der Substitution entstehen immer zwei Produkte."},
+{t:"D",y:"gaps",k:"Gleichungen der Substitution",q:"Ergänze die Gesamtgleichung Heptan + Brom.",s:"C₇H₁₆ + Br₂ → [] + HBr",g:[["C7H15Br"]],e:"C₇H₁₆ + Br₂ → C₇H₁₅Br + HBr. Ein H-Atom wird durch Br ersetzt."},
+{t:"D",y:"mc",k:"Radikale und Startreaktion",q:"Warum bleibt Heptan + Brom im Dunkeln braun?",a:"Ohne Licht wird Br₂ nicht in Radikale gespalten, die Reaktion startet nicht.",w:["Heptan hat eine Doppelbindung.","Im Dunkeln verdampft das Brom.","Brom reagiert nur mit Wasser."],e:"Die Startreaktion braucht Lichtenergie: Br–Br → Br• + •Br."},
+{t:"D",y:"mc",k:"Radikale und Startreaktion",q:"Was ist ein Radikal?",a:"ein Teilchen mit einem ungepaarten Elektron",w:["ein positiv geladenes Ion","ein Molekül mit Doppelbindung","ein Teilchen ohne Elektronen"],e:"Radikale (z. B. Br•) sind sehr reaktionsfreudig."},
+{t:"D",y:"multi",k:"Abbruchreaktionen",q:"Welche Abbruchreaktionen sind bei Methan + Chlor möglich?",r:["Cl• + Cl• → Cl₂","CH₃• + CH₃• → C₂H₆ (Ethan)","CH₃• + Cl• → CH₃Cl"],w:["CH₃• + Cl₂ → CH₃Cl + Cl•","CH₄ + Cl• → CH₃• + HCl"],e:"Beim Abbruch treffen zwei Radikale aufeinander, es entsteht kein neues Radikal. Die beiden falschen sind Schritte der Kettenreaktion."},
+{t:"D",y:"mc",k:"Nachweis Halogenwasserstoff",q:"Über dem Reagenzglas wird feuchtes Universalindikatorpapier rot. Warum?",a:"Der entstandene Halogenwasserstoff bildet mit Wasser eine saure Lösung.",w:["Brom färbt das Papier rot.","Es entsteht Wasserstoff.","Heptan ist eine Säure."],e:"HBr bzw. HCl lösen sich im Wasser des Papiers → saure Lösung → rot."},
+{t:"D",y:"mc",k:"Ablauf der radikalischen Substitution",q:"Warum heißt der mittlere Teil „Kettenreaktion“?",a:"Im 2. Schritt entsteht wieder ein Halogenradikal, das das nächste Molekül angreift.",w:["Weil lange Kohlenstoffketten entstehen.","Weil Licht ständig neue Moleküle bildet.","Weil sich Ketten aus Brom bilden."],e:"Das neue Radikal setzt den Kreislauf fort, bis Abbruchreaktionen ihn beenden."},
+{t:"D",y:"match",k:"Addition oder Substitution",q:"Addition oder Substitution? Ordne zu.",p:[["läuft mit Alkanen ab","Substitution"],["läuft mit Alkenen ab","Addition"],["Licht ist nötig, Radikale entstehen","Substitution"],["Bromonium-Ion als Zwischenstufe","Addition"],["zwei Produkte entstehen","Substitution"],["nur ein Produkt entsteht","Addition"]],e:"Addition: Alkene, kein Licht, Bromonium-Ion, ein Produkt. Substitution: Alkane, Licht, Radikale, zwei Produkte."},
+// E
+{t:"E",y:"match",k:"Chlormethan-Reihe",q:"Ordne die Summenformeln zu.",p:[["Chlormethan","CH₃Cl"],["Dichlormethan","CH₂Cl₂"],["Trichlormethan","CHCl₃"],["Tetrachlormethan","CCl₄"]],e:"Die Vorsilbe (Di-, Tri-, Tetra-) sagt, wie viele H-Atome durch Cl ersetzt sind."},
+{t:"E",y:"mc",k:"Siedetemperaturen",q:"Welcher Stoff hat die höchste Siedetemperatur?",a:"Tetrachlormethan",w:["Chlormethan","Dichlormethan","Trichlormethan"],e:"−24 °C, 40 °C, 64 °C, 76 °C: Mit jedem Cl-Atom steigt die Siedetemperatur."},
+{t:"E",y:"mc",k:"Siedetemperaturen",q:"Warum steigt die Siedetemperatur von Chlormethan bis Tetrachlormethan?",a:"Die Moleküle werden größer, die Anziehungskräfte zwischen den Molekülen stärker.",w:["Es entstehen mehr Doppelbindungen.","Die Moleküle werden kleiner.","Weil Chlor ein Gas ist."],e:"Stärkere Anziehung zwischen den Molekülen → mehr Energie zum Sieden nötig."},
+{t:"E",y:"match",k:"Verwendung von Halogenalkanen",q:"Wofür wird der Stoff verwendet?",p:[["Chlorethan","Kältespray (Hautkühlung)"],["Halothan","Narkosemittel"],["Bromtrifluormethan","Löschmittel für Elektronik"],["DDT","Insektizid gegen Malaria-Mücken"],["FCKW","Treib- und Kühlmittel"]],e:"Halogenalkane in Medizin und Technik: Kältespray, Narkose, Löschmittel. DDT und FCKW wurden wegen der Umweltschäden verboten."},
+{t:"E",y:"mc",k:"Umweltprobleme (DDT, FCKW)",q:"Was ist das Hauptproblem der FCKW?",a:"Sie zerstören die Ozonschicht (Ozonloch).",w:["Sie reichern sich im Fettgewebe von Vögeln an.","Sie lösen Hautfette.","Sie verursachen Kropfbildung."],e:"Die Ozonschicht schützt vor UV-Strahlung. FCKW sind deshalb heute verboten."},
+{t:"E",y:"mc",k:"Umweltprobleme (DDT, FCKW)",q:"Warum ist DDT ein Umweltproblem?",a:"Es wird kaum abgebaut und reichert sich im Fettgewebe an, Vögel legen Eier mit brüchigen Schalen.",w:["Es zerstört die Ozonschicht.","Es ist ein Treibhausgas wie CF₄.","Es löst Kalk aus Muschelschalen."],e:"DDT ist schwer abbaubar, lipophil und schädigt das Erbgut. Seit den 1970ern in Industrieländern verboten."},
+{t:"E",y:"mc",k:"Halogenalkane in der Natur",q:"Welches Halogen enthält das Schilddrüsenhormon Thyroxin, und was passiert bei Mangel?",a:"Iod, bei Mangel kommt es zur Kropfbildung.",w:["Chlor, bei Mangel kommt es zu Dermatitis.","Fluor, bei Mangel entsteht Karies.","Brom, bei Mangel wächst man nicht."],e:"Thyroxin steuert Stoffwechsel und Wachstum. Vorbeugung: Iodsalz."},
+{t:"E",y:"multi",k:"Halogenalkane in der Natur",q:"Wo entstehen Halogenalkane auf natürlichem Weg?",r:["Waldbrände","Vulkanausbrüche","Stoffwechsel von Meeresorganismen"],w:["Spraydosen","Kühlschränke"],e:"Natürliche Quellen erzeugen ca. 5 Mio. t Chlormethan pro Jahr, viel mehr als die Industrie."},
+{t:"E",y:"mc",k:"Halogenalkane in der Natur",q:"Warum enthalten gerade Meeresorganismen oft Halogenalkane?",a:"Meerwasser enthält viele Halogenid-Ionen. Die giftigen Stoffe dienen zur Abwehr von Fressfeinden.",w:["Sie brauchen sie zum Atmen.","Das Meer enthält viel FCKW.","Weil Salzwasser Alkene bildet."],e:"Rohstoff (Chlorid, Bromid, Iodid) ist reichlich vorhanden, z. B. Korallen nutzen die Stoffe zur Verteidigung."},
+{t:"E",y:"multi",k:"Treibhausgase",q:"Welche dieser Treibhausgase sind halogenhaltige Kohlenwasserstoffe?",r:["CF₄ (Tetrafluormethan)","C₂F₆ (Hexafluorethan)"],w:["SF₆","NF₃","CO₂"],e:"Nur CF₄ und C₂F₆ enthalten Kohlenstoff und Halogen. SF₆ und NF₃ enthalten Fluor, aber keinen Kohlenstoff."},
+{t:"E",y:"mc",k:"Verwendung von Halogenalkanen",q:"Dichlormethan ist ein gutes Lösungsmittel. Welches Problem gibt es beim Umgang?",a:"Es löst die Hautfette und kann eine Dermatitis auslösen.",w:["Es explodiert an der Luft.","Es macht Kalkwasser trüb.","Es ist ein Schilddrüsenhormon."],e:"Dichlormethan, Trichlormethan, Trichlorethylen: Entfettungsmittel, die auch die Haut entfetten."}
+];
+Q.forEach((x,i)=>x.id=i);
+
+const $=s=>document.querySelector(s),app=$("#app");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.normalize("NFKC").toLowerCase().replace(/[\s·⋅]/g,"").replace(/[₀-₉]/g,d=>"0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(d)]);
+let store={};try{store=JSON.parse(localStorage.getItem("chemSelbsttest")||"{}")}catch(e){}
+const persist=()=>{try{localStorage.setItem("chemSelbsttest",JSON.stringify(store))}catch(e){}};
+let S=null;
+
+function home(){
+  const wrongIds=Object.keys(store.res||{}).filter(k=>store.res[k]===0).map(Number);
+  app.innerHTML=`<div class="modes">
+    <button class="mode main" data-m="all"><b>Ganzer Test</b><span>alle ${Q.length} Aufgaben, gemischt, ca. 25 Minuten</span></button>
+    <button class="mode" data-m="quick"><b>Schnelltest</b><span>4 Aufgaben je Thema, ca. 10 Minuten</span></button>
+    ${wrongIds.length?`<button class="mode" data-m="wrong"><b>Fehler wiederholen</b><span>${wrongIds.length} Aufgaben, die zuletzt falsch waren</span></button>`:""}
+  </div>
+  <h2>Nur ein Thema üben</h2>
+  <div class="chips">${Object.keys(T).map(k=>`<button class="chip" style="--c:${T[k].c}" data-t="${k}">${T[k].n}</button>`).join("")}</div>
+  ${store.last?`<p class="last">Letzter Durchgang: ${store.last.p} % richtig (${store.last.d}).</p>`:""}`;
+  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;
+    let ids=m==="all"?shuffle(Q.map(x=>x.id)):m==="wrong"?shuffle(wrongIds):Object.keys(T).flatMap(t=>shuffle(Q.filter(x=>x.t===t).map(x=>x.id)).slice(0,4));
+    if(m==="quick")ids=shuffle(ids);start(ids)});
+  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>start(shuffle(Q.filter(x=>x.t===b.dataset.t).map(x=>x.id))));
+}
+function start(ids){S={ids,i:0,res:{}};ask()}
+
+const HOW={mc:"Wähle eine Antwort.",multi:"Mehrere Antworten können richtig sein. Wähle alle richtigen.",gaps:"Fülle die Lücken aus. Zahlen normal tippen, z. B. CO2.",match:"Wähle zu jedem Begriff rechts das Passende.",order:"Tippe die Schritte in der richtigen Reihenfolge an.",self:"Schreib deine Antwort auf Papier. Dann zeig die Lösung an und bewerte dich ehrlich."};
+function ask(){
+  const x=Q[S.ids[S.i]],c=T[x.t].c;window.scrollTo(0,0);
+  let body="";
+  if(x.y==="mc"){
+    if(x.mols){x.opts=shuffle(x.mols.map((m,j)=>({h:mol(m),ok:j===0})));body=`<div class="opts molopts">${x.opts.map((o,j)=>`<button class="opt" data-j="${j}">${o.h}</button>`).join("")}</div>`}
+    else{x.opts=shuffle([{h:x.a,ok:true},...x.w.map(h=>({h,ok:false}))]);body=`<div class="opts">${x.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="k">${"ABCD"[j]}</span><span>${o.h}</span></button>`).join("")}</div>`}
+    if(x.img)body=mol(x.img)+body;
+  }else if(x.y==="multi"){
+    x.opts=shuffle([...x.r.map(h=>({h,ok:true})),...x.w.map(h=>({h,ok:false}))]);
+    body=`<div class="opts">${x.opts.map((o,j)=>`<button class="opt" data-j="${j}" aria-pressed="false"><span class="k">✓</span><span>${o.h}</span></button>`).join("")}</div>`;
+  }else if(x.y==="gaps"){
+    let n=0;body=`<div class="eqline">${x.s.replace(/\[\]/g,()=>{const num=x.g[n].every(a=>/^\d+$/.test(a));return `<input class="${num?"n":"w"}" data-g="${n++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke ${n}">`})}</div>`;
+  }else if(x.y==="match"){
+    const right=[...new Set(x.p.map(p=>p[1]))];x.ropts=shuffle(right);
+    body=x.p.map((p,j)=>`<div class="pair"><b>${p[0]}</b><select data-p="${j}" aria-label="${p[0]}"><option value="">bitte wählen …</option>${x.ropts.map(r=>`<option>${r}</option>`).join("")}</select></div>`).join("");
+  }else if(x.y==="order"){
+    x.mix=shuffle(x.items.map((s,j)=>j));x.pick=[];
+    body=`<div class="opts" id="pool"></div><div class="ord" id="ord"></div>`;
+  }else body="";
+  app.innerHTML=`<div class="top"><span>Aufgabe ${S.i+1} von ${S.ids.length}</span><div class="bar"><i style="width:${S.i/S.ids.length*100}%"></i></div><button class="btn" id="stop" style="flex:0 0 auto">Auswerten</button></div>
+  <article class="card" style="--c:${c}"><div class="tag">${T[x.t].n}</div><div class="q">${x.q}</div><p class="how">${HOW[x.y]}</p>${body}<div id="fb"></div>
+  <div class="row" id="act">${x.y==="self"?`<button class="btn main" id="chk">Lösung zeigen</button>`:`<button class="btn main" id="chk"${x.y==="mc"?" hidden":""}>Prüfen</button>`}</div></article>`;
+  $("#stop").onclick=()=>result();
+  if(x.y==="mc")app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>check(x,+b.dataset.j));
+  if(x.y==="multi")app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{b.classList.toggle("sel");b.setAttribute("aria-pressed",b.classList.contains("sel"))});
+  if(x.y==="order")drawOrder(x);
+  if(x.y==="gaps"){const ins=[...app.querySelectorAll("input")];ins[0].focus();ins.forEach(inp=>inp.onkeydown=e=>{if(e.key==="Enter")$("#chk").click()})}
+  if(x.y!=="mc")$("#chk").onclick=()=>check(x);
+}
+function drawOrder(x){
+  $("#pool").innerHTML=x.mix.filter(j=>!x.pick.includes(j)).map(j=>`<button class="opt" data-o="${j}"><span class="k">?</span><span>${x.items[j]}</span></button>`).join("");
+  $("#ord").innerHTML=x.pick.map((j,n)=>`<button class="opt sel" data-u="${n}" title="Antippen zum Zurücklegen"><span class="k">${n+1}</span><span>${x.items[j]}</span></button>`).join("");
+  app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{x.pick.push(+b.dataset.o);drawOrder(x)});
+  app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{x.pick.splice(+b.dataset.u,1);drawOrder(x)});
+  const ck=$("#chk");if(ck)ck.disabled=x.pick.length<x.items.length;
+}
+function check(x,j){
+  let ok=false;
+  if(x.y==="mc"){ok=x.opts[j].ok;app.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(x.opts[k].ok)b.classList.add("good");else if(k===j)b.classList.add("wrong")})}
+  if(x.y==="multi"){const bs=[...app.querySelectorAll(".opt")];ok=bs.every((b,k)=>b.classList.contains("sel")===x.opts[k].ok);
+    bs.forEach((b,k)=>{b.disabled=true;const s=b.classList.contains("sel");if(x.opts[k].ok)b.classList.add("good");else if(s)b.classList.add("wrong")})}
+  if(x.y==="gaps"){const ins=[...app.querySelectorAll("input")];const used=new Set();ok=true;
+    ins.forEach((inp,k)=>{const v=norm(inp.value);const acc=x.g[k].map(norm);const hit=acc.find(a=>a===v&&!used.has(a));if(hit){used.add(hit);inp.classList.add("good")}else{ok=false;inp.classList.add("wrong")}inp.disabled=true})}
+  if(x.y==="match"){const ss=[...app.querySelectorAll("select")];ok=true;
+    ss.forEach((s,k)=>{s.disabled=true;if(s.value===x.p[k][1])s.classList.add("good");else{ok=false;s.style.borderColor="var(--bad)";s.insertAdjacentHTML("afterend",`<span class="fix">richtig: ${x.p[k][1]}</span>`)}})}
+  if(x.y==="order"){ok=x.pick.every((v,k)=>v===k);app.querySelectorAll("#ord .opt").forEach((b,k)=>{b.disabled=true;b.classList.add(x.pick[k]===k?"good":"wrong")})}
+  if(x.y==="self"){
+    $("#fb").innerHTML=`<div class="sol sf">${x.e}</div>`;
+    $("#act").innerHTML=`<button class="btn yes" id="y">Hatte ich richtig</button><button class="btn no" id="n">Noch nicht richtig</button>`;
+    $("#y").onclick=()=>{rec(x,1);next()};$("#n").onclick=()=>{rec(x,0);next()};return;
+  }
+  rec(x,ok?1:0);
+  const extra=x.y==="order"&&!ok?`<p><b>Richtige Reihenfolge:</b></p><ol>${x.items.map(s=>`<li>${s}</li>`).join("")}</ol>`:"";
+  $("#fb").innerHTML=`<div class="sol ${ok?"ok":"no"}"><p><b>${ok?"Richtig!":"Leider nicht ganz."}</b></p>${extra}<p>${x.e}</p></div>`;
+  $("#act").innerHTML=`<button class="btn main" id="nx">${S.i+1<S.ids.length?"Weiter":"Zur Auswertung"}</button>`;
+  $("#nx").onclick=next;$("#nx").focus({preventScroll:true});
+}
+function rec(x,v){S.res[x.id]=v;store.res=store.res||{};store.res[x.id]=v;persist()}
+function next(){S.i++;if(S.i>=S.ids.length)result();else ask()}
+
+function tube(p,c){const h=Math.round(86*p);return `<svg viewBox="0 0 40 120" aria-hidden="true"><path d="M8 4h24M11 4v94a9 9 0 0 0 18 0V4" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/><clipPath id="cl${c}"><path d="M12 6v92a8 8 0 0 0 16 0V6z"/></clipPath><rect clip-path="url(#cl${c})" x="10" y="${106-h}" width="20" height="${h+2}" fill="var(--${c})"/></svg>`}
+function result(){
+  const done=Object.keys(S.res).map(Number);
+  if(!done.length){home();return}
+  const right=done.filter(i=>S.res[i]).length,pc=Math.round(right/done.length*100);
+  const d=new Date();store.last={p:pc,d:d.toLocaleDateString("de-DE")+", "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})};persist();
+  const note=pc>=85?"1":pc>=70?"2":pc>=55?"3":pc>=40?"4":pc>=20?"5":"6";
+  const per=Object.keys(T).map(t=>{const ids=done.filter(i=>Q[i].t===t);const r=ids.filter(i=>S.res[i]).length;return{t,n:ids.length,r,p:ids.length?r/ids.length:null,wrong:ids.filter(i=>!S.res[i])}});
+  const tubes=per.map(o=>`<div class="tube">${tube(o.p||0,o.t)}<b>${o.p===null?"–":Math.round(o.p*100)+" %"}</b><span>${T[o.t].s}</span></div>`).join("");
+  const order=[...per].filter(o=>o.n).sort((a,b)=>a.p-b.p);
+  const blocks=order.map(o=>{
+    const amp=o.p>=.85?`<span class="amp g">sitzt</span>`:o.p>=.6?`<span class="amp y">wackelig</span>`:`<span class="amp r">unbedingt lernen</span>`;
+    const ks={};o.wrong.forEach(i=>{(ks[Q[i].k]=ks[Q[i].k]||[]).push(Q[i])});
+    const list=Object.keys(ks).map(k=>`<li><b>${k}</b>${[...new Set(ks[k].map(q=>q.y==="self"?q.e.replace(/<figure[\s\S]*?<\/figure>|<div class="molgrid">[\s\S]*?<\/div>/g,"").replace(/<[^>]+>/g," "):q.e))].join(" ")}</li>`).join("");
+    return `<section class="topic" style="--c:${T[o.t].c}"><h3><span>${T[o.t].n}</span>${amp}</h3><div style="color:var(--mute);font-size:15px">${o.r} von ${o.n} richtig</div>${list?`<p style="margin:10px 0 0"><b>Das musst du noch lernen:</b></p><ul>${list}</ul>`:`<p class="ok">Alles richtig. Hier reicht morgen früh ein kurzer Blick in die Lernkarten.</p>`}</section>`}).join("");
+  const missing=per.filter(o=>!o.n).map(o=>T[o.t].n);
+  app.innerHTML=`<h2>Deine Auswertung</h2>
+  <div class="grade"><div class="big">${pc} %</div><div>${right} von ${done.length} Aufgaben richtig<br><span style="color:var(--mute)">Das wäre ungefähr eine <b style="color:var(--ink)">${note}</b> (Schlüssel 85/70/55/40/20 %).</span></div></div>
+  <div class="tubes">${tubes}</div>
+  ${blocks}
+  ${missing.length?`<p class="last">Nicht getestet: ${missing.join(", ")}.</p>`:""}
+  <p>Zum Nachlernen: <a href="${LK}" target="_blank" rel="noopener">deine Lernkarten</a> (Zusammenfassung und Abfragekarten nach Thema).</p>
+  <div class="row"><button class="btn main" id="rw"${per.some(o=>o.wrong.length)?"":" disabled"}>Nur die Fehler nochmal</button><button class="btn" id="hm">Zum Start</button></div>`;
+  $("#rw").onclick=()=>start(shuffle(per.flatMap(o=>o.wrong)));$("#hm").onclick=home;
+  window.scrollTo(0,0);
+}
+document.addEventListener("keydown",e=>{if(!S||e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;const k="abcd".indexOf(e.key.toLowerCase());const bs=[...app.querySelectorAll(".opts .opt:not(:disabled)")];const x=Q[S.ids[S.i]];if(x&&x.y==="mc"&&k>=0&&bs[k])bs[k].click()});
+home();
+}
+</script>
+</body>
+</html>
